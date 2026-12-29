@@ -30,7 +30,7 @@ The converter consists of a P-channel MOSFET, an NPN gate driver, a Schottky dio
 
 A voltage divider and RC filter provide output voltage feedback to the Arduino.
 
-![Circuit schematic](schematic.png)
+![LTspice circuit schematic](LTspice/schematic.png)
 
 ### Nominal Parameters
 
