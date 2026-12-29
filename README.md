@@ -9,7 +9,7 @@ Design and implementation of an Arduino-based DC-DC buck converter with digital 
 
 The objective of this project was to maintain a regulated 3 V DC output under varying input voltage and load conditions.
 
-The converter was modeled as a dynamic system, analyzed in MATLAB, and controlled using a discretized PI controller implemented on an Arduino Uno.
+The converter was mathematically modeled, analyzed in MATLAB, and controlled using a discretized PI controller implemented on an Arduino Uno.
 
 ## Key Results
 
@@ -21,8 +21,9 @@ The converter was modeled as a dynamic system, analyzed in MATLAB, and controlle
 | Controller sampling frequency | 2 kHz |
 | Simulated phase margin | 87.8° |
 | Simulated gain margin | 12.6 dB |
-| Simulated settling time | 42.3 ms |
-| Experimental disturbance recovery | Approximately 50–55 ms |
+| Simulated reference settling time | 42.3 ms |
+| Simulated reference overshoot | ≈ 0% |
+| Experimental disturbance recovery | ≈ 50–55 ms |
 
 ## Hardware Design
 
@@ -37,14 +38,16 @@ A voltage divider and RC filter provide output voltage feedback to the Arduino.
 | Parameter | Value |
 |---|---:|
 | Input voltage | 9 V |
-| Output voltage | 3 V |
+| Reference voltage | 3 V |
 | Inductance | 1 mH |
 | Capacitance | 100 µF |
 | Load resistance | 51 Ω |
 
 ## Controller Design
 
-The averaged continuous-time plant model was derived using Kirchhoff's voltage and current laws.
+The averaged continuous-time plant model was derived using Kirchhoff's voltage and current laws, assuming ideal components and continuous conduction mode.
+
+The nominal duty-cycle-to-output-voltage transfer function is:
 
 $$
 G(s)=\frac{9\times10^7}{s^2+196.08s+10^7}
@@ -62,9 +65,13 @@ $$
 d[k]=d[k-1]+0.005e[k]
 $$
 
-The Arduino adjusts the PWM duty cycle based on the measured output voltage error.
-
 ![Digital controller simulation](assets/digital-response.png)
+
+### Embedded Implementation
+
+The Arduino measures the output voltage through its ADC, calculates the tracking error, and updates the PWM duty cycle every 500 µs.
+
+The firmware also implements duty cycle saturation and soft startup. A separate testing program supports open-loop and closed-loop operation and serial monitoring.
 
 ## Experimental Validation
 
@@ -75,7 +82,9 @@ The physical prototype was evaluated under:
 - Rapid input voltage disturbances
 - Open-loop and closed-loop operation
 
-The feedback controller maintained an approximately constant output voltage across a range of operating conditions.
+The feedback controller maintained an approximately constant output voltage across a wide range of operating conditions. Final measurements achieved a steady-state voltage error of 40 mV (1.33%).
+
+[View experimental load regulation data](experimental_data/)
 
 ### Dynamic Disturbance Rejection
 
@@ -83,16 +92,18 @@ The feedback controller maintained an approximately constant output voltage acro
 |---|---|
 | ![Increasing input voltage](assets/disturbance-rise.jpg) | ![Decreasing input voltage](assets/disturbance-fall.jpg) |
 | 8 V → 12 V | 12 V → 8 V |
+| Peak deviation ≈ +0.5 V | Peak deviation ≈ −0.75 V |
 | Recovery ≈ 55 ms | Recovery ≈ 50 ms |
 
-Recovery times are estimated from oscilloscope measurements.
+Transient measurements are estimated from oscilloscope captures.
 
 ## Repository Structure
 
-- `Arduino/` — Digital PI controller and experimental testing firmware
-- `MATLAB/` — Plant modeling, controller tuning, stability analysis, and discretization
-- `LTspice/` — Circuit simulation
-- `Experimental data/` — Hardware measurements and experimental results
+- [`Arduino/`](Arduino/) — Digital PI controller and testing firmware
+- [`MATLAB/`](MATLAB/) — System modeling, controller design, and stability analysis
+- [`LTspice/`](LTspice/) — Circuit schematic and simulation
+- [`experimental_data/`](experimental_data/) — Experimental load regulation measurements
+- [`assets/`](assets/) — Hardware photographs, simulation plots, and oscilloscope captures
 
 ## Tools and Technologies
 
@@ -100,6 +111,6 @@ Arduino, C++, MATLAB, Control System Toolbox, LTspice, PWM, digital control, and
 
 ## Author
 
-Mykhailo Zinchuk - Brown University
+Mykhailo Zinchuk — Brown University
 
 Developed as a final project for ENGN 1931Y: Control Systems Engineering.
