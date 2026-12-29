@@ -3,7 +3,7 @@
 
 Design and implementation of an Arduino-based DC-DC buck converter with digital feedback control, MATLAB modeling, and experimental hardware validation.
 
-![Hardware prototype](assets/hardware.jpg)
+![Hardware prototype](assets/hardware.png)
 
 ## Overview
 
@@ -90,7 +90,7 @@ The feedback controller maintained an approximately constant output voltage acro
 
 | Input voltage increase | Input voltage decrease |
 |---|---|
-| ![Increasing input voltage](assets/disturbance-rise.jpg) | ![Decreasing input voltage](assets/disturbance-fall.jpg) |
+| ![Increasing input voltage](assets/disturbance-rise.png) | ![Decreasing input voltage](assets/disturbance-fall.png) |
 | 8 V → 12 V | 12 V → 8 V |
 | Peak deviation ≈ +0.5 V | Peak deviation ≈ −0.75 V |
 | Recovery ≈ 55 ms | Recovery ≈ 50 ms |
