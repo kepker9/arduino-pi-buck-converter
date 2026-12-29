@@ -51,7 +51,7 @@ PM
 % Step response comparison
 
 figure;
-step(T,Td,0.15);
+step(T,Td,0.1);
 grid on;
 
 legend('Continuous controller', ...
