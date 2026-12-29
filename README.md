@@ -3,7 +3,9 @@
 
 Design and implementation of an Arduino-based DC-DC buck converter with digital feedback control, MATLAB modeling, and experimental hardware validation.
 
-![Hardware prototype](assets/hardware.jpg)
+<p align="center">
+  <img src="assets/hardware.jpg" width="500" alt="Hardware prototype">
+</p>
 
 ## Overview
 
@@ -65,7 +67,9 @@ $$
 d[k]=d[k-1]+0.005e[k]
 $$
 
-![Digital controller simulation](assets/digital-response.png)
+<p align="center">
+  <img src="assets/digital-response.png" width="650" alt="Continuous vs. digital controller response">
+</p>
 
 ### Embedded Implementation
 
